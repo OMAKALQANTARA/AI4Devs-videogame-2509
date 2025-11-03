@@ -1,0 +1,203 @@
+/* SCAPE styles */
+:root {
+    --bg: #000;
+    --fg: #fff;
+    --accent: #8ef;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 12px;
+    box-sizing: border-box
+}
+
+header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin-bottom: 8px
+}
+
+#title {
+    font-size: 1.5rem;
+    font-weight: 700
+}
+
+/* Timer placed in header on the right */
+#timer {
+    right: 12px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--fg)
+}
+
+#main-container {
+    display: flex;
+    flex: 1;
+    gap: 12px
+}
+
+main {
+    display: flex;
+    flex: 1;
+    gap: 12px
+}
+
+#maze-area {
+    flex: 1;
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    flex-direction: column
+}
+
+#maze {
+    background: transparent;
+    color: var(--fg);
+    margin: 0;
+    padding: 12px;
+    line-height: 1;
+    font-size: 12px;
+    white-space: pre;
+    display: block
+}
+
+.controls-below {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 12px
+}
+
+.controls-below button {
+    padding: 8px 12px
+}
+
+#sidebar {
+    width: 240px
+}
+
+#letters-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--fg)
+}
+
+#letters-table th,
+#letters-table td {
+    border: 1px solid #333;
+    padding: 4px;
+    text-align: center
+}
+
+.player-char {
+    color: var(--accent);
+    font-weight: 700
+}
+
+.player-italic {
+    font-style: italic
+}
+
+/* Start / End highlights */
+.start-cell,
+.end-cell {
+    color: #0f0;
+    font-weight: 800;
+    animation: greenPulse 1.6s ease-in-out infinite
+}
+
+@keyframes greenPulse {
+    0% {
+        text-shadow: 0 0 0 rgba(0, 255, 0, 0.0)
+    }
+
+    50% {
+        text-shadow: 0 0 8px rgba(0, 255, 0, 0.9)
+    }
+
+    100% {
+        text-shadow: 0 0 0 rgba(0, 255, 0, 0.0)
+    }
+}
+
+/* Animations for end states */
+.solved-animation {
+    animation: solvedGlow 2s ease-in-out
+}
+
+.failed-animation {
+    animation: failedPulse 5s ease-in-out
+}
+
+@keyframes solvedGlow {
+    0% { transform: scale(1); box-shadow: 0 0 0 rgba(0,255,0,0); }
+    50% { transform: scale(1.02); box-shadow: 0 0 18px rgba(0,255,0,0.9); }
+    100% { transform: scale(1); box-shadow: 0 0 0 rgba(0,255,0,0); }
+}
+
+@keyframes failedPulse {
+    0% { opacity: 1; filter: none; }
+    50% { opacity: 0.6; filter: drop-shadow(0 0 12px rgba(255,0,0,0.8)) saturate(1.2); }
+    100% { opacity: 1; filter: none; }
+}
+
+/* Status colors for letters table */
+.status-solved { background: #0a6; color: #003; font-weight: 700; }
+.status-failed { background: #c33; color: #fff; font-weight: 700; }
+.status-in-progress { background: #ffeb3b; color: #000; font-weight: 700; }
+.status-pending { background: transparent; color: var(--fg); }
+
+#overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center
+}
+
+.hidden {
+    display: none
+}
+
+
+button {
+    background: #111;
+    color: var(--fg);
+    border: 1px solid #333;
+    padding: 8px;
+    border-radius: 4px;
+    cursor: pointer
+}
+
+.sidebar-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px
+}
+
+.sidebar-buttons button {
+    width: 100%
+}
+
+/* Responsive */
+@media (max-width:700px) {
+    #sidebar {
+        display: none
+    }
+}

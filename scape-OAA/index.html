@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SCAPE — Maze Runner</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+    </header>
+
+    <main>
+      <section id="maze-area">
+        <div class="maze-header">
+          <div id="title">SCAPE</div>
+          <div id="timer">60</div>
+        </div>
+        <pre id="maze" aria-label="ASCII maze"></pre>
+        <div class="controls-below">
+          <small>Use arrows to move. Shortcuts: <strong>R</strong> = reset level, <strong>Ctrl+R</strong> = restart full game.</small>
+        </div>
+      </section>
+
+      <aside id="sidebar">
+        <div id="status">
+          <h3>Letters</h3>
+          <table id="letters-table" aria-label="letters status">
+            <thead><tr><th>Letter</th><th>Status</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </aside>
+    </main>
+
+    <div id="overlay" class="hidden"></div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
+
+
